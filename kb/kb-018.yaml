@@ -1,0 +1,3 @@
+- id: kb-018
+  topic: orders
+  text: An order can be cancelled or its address changed only before it is packed, usually within 12 hours of ordering. Contact the support team with the order number. Once shipped, an order cannot be cancelled.

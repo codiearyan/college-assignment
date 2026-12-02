@@ -1,0 +1,88 @@
+# Daily Brew take-home
+
+Take-home assignment for a made-up D2C coffee brand. Two parts:
+- Part B (root): "Brew Buddy" support assistant, a naive baseline vs a cheaper version, measured.
+- Part A (`web/`): product page template + offer banner, React + TypeScript.
+
+Graded on: does it run, honest numbers, understandable code. Small and correct beats big and half done.
+
+## Structure
+
+```
+kb/                    one KB entry per file (id, topic, text). kb-001..005 are given, do not reword them
+eval/questions.txt     15 test questions, one per line
+eval/expected.md       one line per question: what a good answer contains
+src/baseline.ts        function-for-function port of the assignment's baseline.py. Frozen,
+                       except callLlm, which is the only function that talks to a provider
+src/mine.ts            the cheaper version. Imports callLlm and the prompt from baseline.ts
+src/report.ts          reads both results files, prints the README table
+results_baseline.json  generated, committed
+results_mine.json      generated, committed
+web/                   Part A, separate Vite app with its own package.json
+  src/data/products/   one JSON file per product
+  src/data/offer.json  banner config (text, code, startsAt, endsAt)
+  src/components/      presentational components, props in, JSX out
+ai-logs/               exported AI session transcripts
+README.md, AI_NOTES.md, .env.example
+```
+
+## Conventions
+
+TypeScript / Node
+- Node 24, ESM, run .ts files directly with `node` (no build step, no ts-node/tsx).
+- `strict: true`. No `any`, no `as` casts to silence errors, no `@ts-ignore`.
+- Type the shape of every JSON file once and validate it where it is loaded.
+- Named exports, small pure functions, async/await. Anything time-dependent takes `now` as a parameter.
+- Minimal comments: only the why the code cannot show.
+
+LLM
+- Anthropic Messages API over `fetch`, no SDK (my decision). Key in `ANTHROPIC_API_KEY`.
+- Default model `claude-sonnet-5-5`, override with `ANTHROPIC_MODEL`. Baseline and mine must use the same model.
+- No `temperature` / `top_p` / `top_k`: Sonnet 5.5 rejects them with a 400.
+- No fallback model. A refusal is saved as an empty answer with a warning, so cost stays single-model.
+- Part B is a script only, no HTTP server.
+
+Packages
+- npm, lockfile committed. Ask before adding any dependency.
+- Prefer the platform: `fetch`, `node:fs`, `node:test`. No dependency for a few lines of code.
+
+React (web/)
+- Function components, `.tsx`, Tailwind CSS utility classes written mobile-first
+  (unprefixed classes target 375 px, `sm:` / `md:` scale up).
+- All product copy, prices, FAQs and reviews come from JSON. Components contain no product-specific text.
+- A new product = a new JSON file, zero component changes.
+- Semantic HTML, alt text on images, FAQs keyboard accessible.
+
+## How to run
+
+Part B
+```
+cp .env.example .env      # add API key
+npm install
+npm run baseline          # writes results_baseline.json
+npm run mine              # writes results_mine.json
+npm run report            # prints the comparison table
+npm test                  # no network, fetch is mocked
+npm run typecheck
+```
+
+Part A
+```
+cd web && npm install && npm run dev
+```
+
+## Don't
+
+- Don't invent, round favourably, or hand-edit any number. Token counts come from the provider's
+  usage field, latency from the clock, cost from the formula in the README.
+- Don't change baseline behaviour (whole KB in every prompt, same system prompt) to make "mine" look better.
+- Don't change the model, questions or expected answers between the baseline run and my run.
+- Don't edit eval/expected.md after seeing model answers to make them pass.
+- Don't mark an answer good/bad on my behalf. Scoring is the human's call unless the LLM judge is asked for.
+- Don't commit .env or any key. Don't log keys.
+- Don't make real API calls in tests, and don't re-run the full eval without asking (spend cap is ₹200 total).
+- Don't hard-code product content, prices or offer dates in components.
+- Don't add features, abstractions or config the assignment does not ask for.
+- Don't start Part C.
+- Don't write code before the approach is agreed. Ask when unsure, never guess.
+- Don't commit unless asked. Commits use `feat(scope): ...` / `fix(scope): ...` / `chore: ...`, no co-author trailer.
