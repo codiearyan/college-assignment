@@ -37,6 +37,7 @@ export async function callLlm(system: string, user: string): Promise<[string, nu
     body: JSON.stringify({
       model: MODEL,
       max_tokens: 16000,
+      output_config: { effort: "low" },
       system,
       messages: [{ role: "user", content: user }],
     }),

@@ -23,6 +23,7 @@ test("callLlm sends system + user and returns [text, inputTokens, outputTokens]"
   assert.deepEqual(await callLlm("sys", "how long?"), ["7 days", 1200, 30]);
   const body = JSON.parse(String(fetchMock.mock.calls[0]?.arguments[1]?.body));
   assert.equal(body.system, "sys");
+  assert.deepEqual(body.output_config, { effort: "low" });
   assert.deepEqual(body.messages, [{ role: "user", content: "how long?" }]);
 });
 
