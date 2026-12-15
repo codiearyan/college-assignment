@@ -15,14 +15,18 @@ eval/expected.md       one line per question: what a good answer contains
 eval/review.json       judge verdicts I overrode by hand, with my reason. Read by the report
 src/baseline.ts        function-for-function port of the assignment's baseline.py. Frozen,
                        except callLlm, which is the only function that talks to a provider
-src/brewbuddy.ts       the cheaper version: hand-written BM25, top 5 KB entries plus kb-003 (health) always. Imports callLlm,
-                       SYSTEM_PROMPT and loadKb from baseline.ts
+src/brewbuddy.ts       the cheaper version: hand-written BM25, top 5 KB entries plus kb-003 (health) always, and a
+                       fixed reply with no LLM call for order status questions that carry an order id.
+                       Imports callLlm, SYSTEM_PROMPT and loadKb from baseline.ts
 src/retrieval-check.ts offline check of which KB ids are retrieved per eval question. No API calls
 src/judge.ts           LLM judge: marks every saved answer good or bad against eval/expected.md with a
                        one-line reason. Writes results_judge.json. Costs API money
-src/report.ts          reads the saved runs and results_judge.json, prints the README table. No API calls
-results_<name>_run{1,2,3}.json  three saved runs each of baseline and brewbuddy. Each script writes
-                       results_<name>.json, renamed after the run. Generated, committed
+src/report.ts          reads the saved runs and results_judge.json, prints the README table with one column
+                       per change: baseline, retrieval, retrieval + skip. No API calls
+results_<name>_run{1,2,3}.json  three saved runs each of baseline, retrieval and brewbuddy. Each script writes
+                       results_<name>.json, renamed after the run. Generated, committed.
+                       "retrieval" is brewbuddy.ts before the order status skip (commit bc6d2e9); the
+                       current script cannot regenerate those runs
 web/                   Part A, separate Vite app with its own package.json
   src/data/products/   one JSON file per product
   src/data/offer.json  banner config (text, code, startsAt, endsAt)

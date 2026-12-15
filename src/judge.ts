@@ -1,7 +1,7 @@
 // judge.ts: an LLM marks every saved answer good or bad against eval/expected.md. Costs API money.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { callLlm } from "./baseline.ts";
-import { JUDGE_FILE, type Judgement, loadJudgements, loadRuns } from "./report.ts";
+import { JUDGE_FILE, type Judgement, VERSIONS, loadJudgements, loadRuns } from "./report.ts";
 
 // The judge never learns which version wrote the answer, so it cannot favour one.
 export const JUDGE_PROMPT = `You grade answers from Brew Buddy, the customer support assistant of Daily Brew coffee.
@@ -43,9 +43,9 @@ if (import.meta.main) {
   const expected = parseExpected(readFileSync("eval/expected.md", "utf-8"));
   if (expected.length !== questions.length) throw new Error("eval/expected.md is out of step with eval/questions.txt");
 
-  // `npm run judge -- brewbuddy` re-judges one version and keeps the other's verdicts, so they do not shift between reports.
+  // `npm run judge -- brewbuddy` re-judges one version and keeps the others' verdicts, so they do not shift between reports.
   const only = process.argv[2];
-  const versions = only ? [only] : ["baseline", "brewbuddy"];
+  const versions = only ? [only] : VERSIONS.map((version) => version.name);
   const judgements: Judgement[] = existsSync(JUDGE_FILE)
     ? loadJudgements(JUDGE_FILE).filter((judgement) => !versions.includes(judgement.version))
     : [];

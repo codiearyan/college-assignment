@@ -109,36 +109,51 @@ export function goodPerRun(judgements: Judgement[], version: string): number[] {
     .map((run) => mine.filter((judgement) => judgement.run === run && judgement.verdict === "good").length);
 }
 
+// One column per change, in the order the changes were made. "retrieval" is brewbuddy.ts as it was before the
+// order status skip (commit bc6d2e9), so those runs cannot be regenerated from the current script.
+export const VERSIONS = [
+  { name: "baseline", label: "Baseline" },
+  { name: "retrieval", label: "Retrieval" },
+  { name: "brewbuddy", label: "Retrieval + skip" },
+];
+
 if (import.meta.main) {
-  const versions = ["baseline", "brewbuddy"];
-  const runs = versions.map(loadRuns);
-  const summaries = runs.map((versionRuns) => summarise(versionRuns.flatMap((run) => run.rows)));
+  const columns = VERSIONS.map(({ name, label }) => {
+    const runs = loadRuns(name);
+    if (runs.length === 0) throw new Error(`No saved runs for "${name}"`);
+    return { name, label, runs, ...summarise(runs.flatMap((run) => run.rows)) };
+  });
+  const [baseline] = columns;
+  if (!baseline) throw new Error("No versions to report");
   const judgements = existsSync(JUDGE_FILE) ? loadJudgements(JUDGE_FILE) : undefined;
   const overrides = existsSync(REVIEW_FILE) ? loadJudgements(REVIEW_FILE) : [];
   const goodCells = (verdicts: Judgement[] | undefined) =>
-    versions.map((version) => {
+    columns.map(({ name }) => {
       if (!verdicts) return "not scored";
-      const counts = goodPerRun(verdicts, version);
+      const counts = goodPerRun(verdicts, name);
       const average = counts.reduce((sum, count) => sum + count, 0) / counts.length;
       return `${average.toFixed(1)} (${counts.join(", ")})`;
     });
-  const judged = goodCells(judgements);
-  const reviewed = goodCells(judgements && applyReview(judgements, overrides));
-  const [baseline, brewbuddy] = summaries;
-  if (!baseline || !brewbuddy || runs.some((versionRuns) => versionRuns.length === 0)) {
-    throw new Error("No saved runs found. Run npm run baseline and npm run brewbuddy first.");
-  }
+  const row = (label: string, cells: string[]) => `| ${label} | ${cells.join(" | ")} |`;
 
-  console.log(`| | Baseline | Brewbuddy |
-|---|---:|---:|
-| Avg input tokens | ${baseline.inputTokens.toFixed(1)} | ${brewbuddy.inputTokens.toFixed(1)} |
-| Avg output tokens | ${baseline.outputTokens.toFixed(1)} | ${brewbuddy.outputTokens.toFixed(1)} |
-| Est. cost per 1,000 questions | ₹${baseline.inrPer1000.toFixed(2)} | ₹${brewbuddy.inrPer1000.toFixed(2)} |
-| Avg latency | ${baseline.latencySeconds.toFixed(2)} s | ${brewbuddy.latencySeconds.toFixed(2)} s |
-| Good answers out of 15, LLM judge (per run) | ${judged[0]} | ${judged[1]} |
-| Good answers out of 15, after my review (per run) | ${reviewed[0]} | ${reviewed[1]} |
-
-My review changed ${overrides.length} of the judge's ${judgements?.length ?? 0} verdicts, listed with reasons in ${REVIEW_FILE}.
-Averages over ${runs[0]?.length} baseline runs and ${runs[1]?.length} brewbuddy runs of ${runs[0]?.[0]?.rows.length} questions each.
-Cost per 1,000 questions = (avg input tokens × $${USD_PER_MILLION_INPUT} + avg output tokens × $${USD_PER_MILLION_OUTPUT}) ÷ 1,000,000 × 1,000 × ₹${INR_PER_USD} per USD.`);
+  console.log(
+    [
+      row("", columns.map((column) => column.label)),
+      `|---|${columns.map(() => "---:").join("|")}|`,
+      row("Avg input tokens", columns.map((column) => column.inputTokens.toFixed(1))),
+      row("Avg output tokens", columns.map((column) => column.outputTokens.toFixed(1))),
+      row("Est. cost per 1,000 questions", columns.map((column) => `₹${column.inrPer1000.toFixed(2)}`)),
+      row(
+        "Cost saved vs baseline",
+        columns.map((column) => `${((1 - column.inrPer1000 / baseline.inrPer1000) * 100).toFixed(1)}%`),
+      ),
+      row("Avg latency", columns.map((column) => `${column.latencySeconds.toFixed(2)} s`)),
+      row("Good answers out of 15, LLM judge (per run)", goodCells(judgements)),
+      row("Good answers out of 15, after my review (per run)", goodCells(judgements && applyReview(judgements, overrides))),
+      "",
+      `My review changed ${overrides.length} of the judge's ${judgements?.length ?? 0} verdicts, listed with reasons in ${REVIEW_FILE}.`,
+      `Saved runs averaged per column: ${columns.map((column) => column.runs.length).join(", ")}, of ${baseline.runs[0]?.rows.length} questions each.`,
+      `Cost per 1,000 questions = (avg input tokens × $${USD_PER_MILLION_INPUT} + avg output tokens × $${USD_PER_MILLION_OUTPUT}) ÷ 1,000,000 × 1,000 × ₹${INR_PER_USD} per USD.`,
+    ].join("\n"),
+  );
 }
