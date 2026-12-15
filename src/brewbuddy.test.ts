@@ -37,6 +37,20 @@ test("answer gives the fixed reply to an order status question with an order id,
   assert.deepEqual(result.kb_ids, []);
 });
 
+test("answer with the order skip off sends an order status question to the model", async (t) => {
+  const fetchMock = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({
+      content: [{ type: "text", text: "handover" }],
+      stop_reason: "end_turn",
+      usage: { input_tokens: 600, output_tokens: 40 },
+    }),
+  );
+  const result = await answer("Where is my order DB10231?", false);
+  assert.equal(fetchMock.mock.callCount(), 1);
+  assert.equal(result.answer, "handover");
+  assert.ok(result.kb_ids.includes("kb-004"));
+});
+
 test("every fact in the fixed order status reply is still in the KB", () => {
   const kb = loadKb();
   const reply = orderStatusReply("Where is my order DB10231?") ?? "";

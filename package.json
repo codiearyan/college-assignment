@@ -8,6 +8,7 @@
   "scripts": {
     "baseline": "node --env-file-if-exists=.env src/baseline.ts",
     "brewbuddy": "node --env-file-if-exists=.env src/brewbuddy.ts",
+    "brewbuddy:no-skip": "node --env-file-if-exists=.env src/brewbuddy.ts --no-skip",
     "retrieval": "node src/retrieval-check.ts",
     "judge": "node --env-file-if-exists=.env src/judge.ts",
     "report": "node src/report.ts",

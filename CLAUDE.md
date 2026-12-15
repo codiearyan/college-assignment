@@ -25,8 +25,7 @@ src/report.ts          reads the saved runs and results_judge.json, prints the R
                        per change: baseline, retrieval, retrieval + skip. No API calls
 results_<name>_run{1,2,3}.json  three saved runs each of baseline, retrieval and brewbuddy. Each script writes
                        results_<name>.json, renamed after the run. Generated, committed.
-                       "retrieval" is brewbuddy.ts before the order status skip (commit bc6d2e9); the
-                       current script cannot regenerate those runs
+                       "retrieval" is brewbuddy.ts with the order status skip off (--no-skip)
 web/                   Part A, separate Vite app with its own package.json
   src/data/products/   one JSON file per product
   src/data/offer.json  banner config (text, code, startsAt, endsAt)
@@ -72,6 +71,7 @@ npm install
 npm run baseline          # writes results_baseline.json
 npm run retrieval         # free: retrieved KB ids per question, hit count
 npm run brewbuddy         # writes results_brewbuddy.json
+npm run brewbuddy:no-skip # paid: same without the order status skip, writes results_retrieval.json
 npm run judge             # paid: LLM judge over every saved run, writes results_judge.json
 npm run report            # free: prints the comparison table
 npm test                  # no network, fetch is mocked

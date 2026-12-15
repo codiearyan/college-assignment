@@ -98,10 +98,10 @@ export function retrieve(question: string, entries: Entry[]): Entry[] {
   return !pinned || top.includes(pinned) ? top : [...top, pinned];
 }
 
-export async function answer(question: string) {
+export async function answer(question: string, orderSkip = true) {
   const entries = loadEntries();
   const start = Date.now();
-  const fixedReply = orderStatusReply(question);
+  const fixedReply = orderSkip ? orderStatusReply(question) : undefined;
   if (fixedReply) {
     return {
       question,
@@ -130,8 +130,10 @@ if (import.meta.main) {
     .split("\n")
     .map((q) => q.trim())
     .filter(Boolean);
+  // --no-skip regenerates the "retrieval" column of the report: retrieval alone, order status questions go to the model.
+  const orderSkip = !process.argv.includes("--no-skip");
   const results = [];
-  for (const q of questions) results.push(await answer(q));
-  writeFileSync("results_brewbuddy.json", JSON.stringify(results, null, 2));
+  for (const q of questions) results.push(await answer(q, orderSkip));
+  writeFileSync(orderSkip ? "results_brewbuddy.json" : "results_retrieval.json", JSON.stringify(results, null, 2));
   console.log("done:", results.length, "questions");
 }

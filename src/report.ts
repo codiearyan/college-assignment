@@ -109,8 +109,7 @@ export function goodPerRun(judgements: Judgement[], version: string): number[] {
     .map((run) => mine.filter((judgement) => judgement.run === run && judgement.verdict === "good").length);
 }
 
-// One column per change, in the order the changes were made. "retrieval" is brewbuddy.ts as it was before the
-// order status skip (commit bc6d2e9), so those runs cannot be regenerated from the current script.
+// One column per change, in the order the changes were made. "retrieval" is brewbuddy.ts run with --no-skip.
 export const VERSIONS = [
   { name: "baseline", label: "Baseline" },
   { name: "retrieval", label: "Retrieval" },
