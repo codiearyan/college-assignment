@@ -7,7 +7,7 @@ const USD_PER_MILLION_INPUT = 2;
 const USD_PER_MILLION_OUTPUT = 10;
 const INR_PER_USD = 93.3461;
 
-const JUDGE_FILE = "results_judge.json";
+export const JUDGE_FILE = "results_judge.json";
 // Verdicts the human changed after reading the answer. Same shape as the judge file, one entry per override.
 const REVIEW_FILE = "eval/review.json";
 

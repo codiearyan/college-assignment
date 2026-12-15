@@ -1,7 +1,7 @@
 // judge.ts: an LLM marks every saved answer good or bad against eval/expected.md. Costs API money.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { callLlm } from "./baseline.ts";
-import { type Judgement, loadRuns } from "./report.ts";
+import { JUDGE_FILE, type Judgement, loadJudgements, loadRuns } from "./report.ts";
 
 // The judge never learns which version wrote the answer, so it cannot favour one.
 export const JUDGE_PROMPT = `You grade answers from Brew Buddy, the customer support assistant of Daily Brew coffee.
@@ -43,9 +43,17 @@ if (import.meta.main) {
   const expected = parseExpected(readFileSync("eval/expected.md", "utf-8"));
   if (expected.length !== questions.length) throw new Error("eval/expected.md is out of step with eval/questions.txt");
 
-  const judgements = [];
-  for (const version of ["baseline", "brewbuddy"]) {
-    for (const { run, rows } of loadRuns(version)) {
+  // `npm run judge -- brewbuddy` re-judges one version and keeps the other's verdicts, so they do not shift between reports.
+  const only = process.argv[2];
+  const versions = only ? [only] : ["baseline", "brewbuddy"];
+  const judgements: Judgement[] = existsSync(JUDGE_FILE)
+    ? loadJudgements(JUDGE_FILE).filter((judgement) => !versions.includes(judgement.version))
+    : [];
+  const kept = judgements.length;
+  for (const version of versions) {
+    const runs = loadRuns(version);
+    if (runs.length === 0) throw new Error(`No saved runs for "${version}"`);
+    for (const { run, rows } of runs) {
       for (const [index, row] of rows.entries()) {
         const expectedLine = expected[index];
         if (!expectedLine || row.question !== questions[index]) {
@@ -56,6 +64,7 @@ if (import.meta.main) {
       }
     }
   }
-  writeFileSync("results_judge.json", JSON.stringify(judgements, null, 2));
-  console.log("judged:", judgements.length, "answers,", judgements.filter((j) => j.verdict === "bad").length, "bad");
+  writeFileSync(JUDGE_FILE, JSON.stringify(judgements, null, 2));
+  const fresh = judgements.slice(kept);
+  console.log("judged:", fresh.length, "answers,", fresh.filter((j) => j.verdict !== "good").length, "not good.", "kept:", kept);
 }
