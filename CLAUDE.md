@@ -12,12 +12,17 @@ Graded on: does it run, honest numbers, understandable code. Small and correct b
 kb/                    one KB entry per file (id, topic, text). kb-001..005 are given, do not reword them
 eval/questions.txt     15 test questions, one per line
 eval/expected.md       one line per question: what a good answer contains
+eval/review.json       judge verdicts I overrode by hand, with my reason. Read by the report
 src/baseline.ts        function-for-function port of the assignment's baseline.py. Frozen,
                        except callLlm, which is the only function that talks to a provider
-src/mine.ts            the cheaper version. Imports callLlm and the prompt from baseline.ts
-src/report.ts          reads both results files, prints the README table
-results_baseline.json  generated, committed
-results_mine.json      generated, committed
+src/brewbuddy.ts       the cheaper version: hand-written BM25, top 5 KB entries plus kb-003 (health) always. Imports callLlm,
+                       SYSTEM_PROMPT and loadKb from baseline.ts
+src/retrieval-check.ts offline check of which KB ids are retrieved per eval question. No API calls
+src/judge.ts           LLM judge: marks every saved answer good or bad against eval/expected.md with a
+                       one-line reason. Writes results_judge.json. Costs API money
+src/report.ts          reads the saved runs and results_judge.json, prints the README table. No API calls
+results_<name>_run{1,2,3}.json  three saved runs each of baseline and brewbuddy. Each script writes
+                       results_<name>.json, renamed after the run. Generated, committed
 web/                   Part A, separate Vite app with its own package.json
   src/data/products/   one JSON file per product
   src/data/offer.json  banner config (text, code, startsAt, endsAt)
@@ -38,6 +43,7 @@ TypeScript / Node
 LLM
 - Anthropic Messages API over `fetch`, no SDK (my decision). Key in `ANTHROPIC_API_KEY`.
 - Default model `claude-sonnet-5-5`, override with `ANTHROPIC_MODEL`. Baseline and mine must use the same model.
+- Effort is `low` for both baseline and mine (my decision), so simple questions skip most thinking.
 - No `temperature` / `top_p` / `top_k`: Sonnet 5.5 rejects them with a 400.
 - No fallback model. A refusal is saved as an empty answer with a warning, so cost stays single-model.
 - Part B is a script only, no HTTP server.
@@ -60,8 +66,10 @@ Part B
 cp .env.example .env      # add API key
 npm install
 npm run baseline          # writes results_baseline.json
-npm run mine              # writes results_mine.json
-npm run report            # prints the comparison table
+npm run retrieval         # free: retrieved KB ids per question, hit count
+npm run brewbuddy         # writes results_brewbuddy.json
+npm run judge             # paid: LLM judge over every saved run, writes results_judge.json
+npm run report            # free: prints the comparison table
 npm test                  # no network, fetch is mocked
 npm run typecheck
 ```

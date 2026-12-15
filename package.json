@@ -7,6 +7,10 @@
   },
   "scripts": {
     "baseline": "node --env-file-if-exists=.env src/baseline.ts",
+    "brewbuddy": "node --env-file-if-exists=.env src/brewbuddy.ts",
+    "retrieval": "node src/retrieval-check.ts",
+    "judge": "node --env-file-if-exists=.env src/judge.ts",
+    "report": "node src/report.ts",
     "test": "node --test",
     "typecheck": "tsc"
   },
