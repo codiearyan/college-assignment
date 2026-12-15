@@ -1,0 +1,48 @@
+{
+  "slug": "classic-cold-brew",
+  "name": "Daily Brew Classic Cold Brew, 200 ml × 6 pack",
+  "tagline": "Unsweetened black cold brew, ready to drink straight from the fridge.",
+  "image": {
+    "src": "images/classic-cold-brew.svg",
+    "alt": "Illustration of a bottle of Daily Brew Classic Cold Brew"
+  },
+  "price": 540,
+  "mrp": 600,
+  "currency": "INR",
+  "benefits": [
+    { "title": "Ready to drink", "text": "Shake the bottle and pour over ice. No brewing and no equipment." },
+    { "title": "Nothing added", "text": "Unsweetened black coffee with no added sugar or preservatives." },
+    { "title": "100% Arabica", "text": "Brewed from 100% Arabica beans." }
+  ],
+  "ingredients": ["Water", "100% Arabica coffee"],
+  "allergenNote": null,
+  "howToServe": [
+    "Shake the bottle.",
+    "Pour over ice.",
+    "Have it black, or mix 1:1 with milk or water.",
+    "To drink it hot, warm it gently in a pan without boiling. Do not microwave the bottle."
+  ],
+  "faqs": [
+    {
+      "question": "How should I store it, and how long does it last after opening?",
+      "answer": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days."
+    },
+    {
+      "question": "How much caffeine is in one bottle?",
+      "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine."
+    },
+    {
+      "question": "Can I drink it during pregnancy or with a health condition?",
+      "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, please consult your doctor."
+    },
+    {
+      "question": "How long does delivery take?",
+      "answer": "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code."
+    }
+  ],
+  "reviews": [
+    { "author": "Ananya R.", "rating": 5, "text": "Smooth and not bitter at all. I keep a pack in the office fridge." },
+    { "author": "Karthik S.", "rating": 4, "text": "Strong enough to mix 1:1 with milk. I wish the bottles were a little bigger." },
+    { "author": "Meenal D.", "rating": 5, "text": "No sugar and it still tastes good. It arrived cold and well packed." }
+  ]
+}

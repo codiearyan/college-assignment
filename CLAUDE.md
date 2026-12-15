@@ -2,7 +2,7 @@
 
 Take-home assignment for a made-up D2C coffee brand. Two parts:
 - Part B (root): "Brew Buddy" support assistant, a naive baseline vs a cheaper version, measured.
-- Part A (`web/`): product page template + offer banner, React + TypeScript.
+- Part A (`product-page/`): product page template + offer banner, React + TypeScript.
 
 Graded on: does it run, honest numbers, understandable code. Small and correct beats big and half done.
 
@@ -26,9 +26,10 @@ src/report.ts          reads the saved runs and results_judge.json, prints the R
 results_<name>_run{1,2,3}.json  three saved runs each of baseline, retrieval and brewbuddy. Each script writes
                        results_<name>.json, renamed after the run. Generated, committed.
                        "retrieval" is brewbuddy.ts with the order status skip off (--no-skip)
-web/                   Part A, separate Vite app with its own package.json
+product-page/          Part A, separate Vite app with its own package.json
   src/data/products/   one JSON file per product
   src/data/offer.json  banner config (text, code, startsAt, endsAt)
+  src/lib/             JSON validation, banner date check, `?now=` preview date. Plain .ts, tested with node:test
   src/components/      presentational components, props in, JSX out
 ai-logs/               exported AI session transcripts
 README.md, AI_NOTES.md, .env.example
@@ -55,7 +56,7 @@ Packages
 - npm, lockfile committed. Ask before adding any dependency.
 - Prefer the platform: `fetch`, `node:fs`, `node:test`. No dependency for a few lines of code.
 
-React (web/)
+React (product-page/)
 - Function components, `.tsx`, Tailwind CSS utility classes written mobile-first
   (unprefixed classes target 375 px, `sm:` / `md:` scale up).
 - All product copy, prices, FAQs and reviews come from JSON. Components contain no product-specific text.
@@ -80,7 +81,8 @@ npm run typecheck
 
 Part A
 ```
-cd web && npm install && npm run dev
+cd product-page && npm install && npm run dev
+npm test                  # in product-page: banner dates and product JSON, no browser
 ```
 
 ## Don't

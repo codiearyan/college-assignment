@@ -1,0 +1,48 @@
+{
+  "slug": "hazelnut-cold-brew",
+  "name": "Daily Brew Hazelnut Cold Brew, 200 ml × 6 pack",
+  "tagline": "Cold brew with natural hazelnut flavour, ready to drink.",
+  "image": {
+    "src": "images/hazelnut-cold-brew.svg",
+    "alt": "Illustration of a bottle of Daily Brew Hazelnut Cold Brew"
+  },
+  "price": 570,
+  "mrp": 630,
+  "currency": "INR",
+  "benefits": [
+    { "title": "Ready to drink", "text": "Shake the bottle and pour over ice. No brewing and no equipment." },
+    { "title": "Natural hazelnut flavour", "text": "Flavoured with natural hazelnut flavour. It contains no nuts." },
+    { "title": "Good hot or cold", "text": "Pour it over ice, or warm it gently in a pan without boiling." }
+  ],
+  "ingredients": ["Water", "Coffee", "Natural hazelnut flavour"],
+  "allergenNote": "Contains no nuts. Made in a facility that also handles tree nuts.",
+  "howToServe": [
+    "Shake the bottle.",
+    "Pour over ice.",
+    "Have it black, or mix 1:1 with milk or water.",
+    "To drink it hot, warm it gently in a pan without boiling. Do not microwave the bottle."
+  ],
+  "faqs": [
+    {
+      "question": "Does it contain nuts?",
+      "answer": "It uses natural hazelnut flavour and contains no nuts. It is made in a facility that also handles tree nuts."
+    },
+    {
+      "question": "How should I store it, and how long does it last after opening?",
+      "answer": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days."
+    },
+    {
+      "question": "Can I drink it during pregnancy or with a health condition?",
+      "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, please consult your doctor."
+    },
+    {
+      "question": "How long does delivery take?",
+      "answer": "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code."
+    }
+  ],
+  "reviews": [
+    { "author": "Rhea M.", "rating": 5, "text": "The hazelnut is there without being syrupy. Great with a splash of milk." },
+    { "author": "Imran K.", "rating": 4, "text": "Nice flavour and easy to carry to work. A bit pricier than the classic." },
+    { "author": "Sneha P.", "rating": 4, "text": "I warm it in a pan on cold mornings and it still tastes good." }
+  ]
+}
