@@ -409,143 +409,143 @@
     "run": 1,
     "question": 1,
     "verdict": "good",
-    "reason": "Gives the 1:8 coarse coffee to cold water ratio, 12-16 hours in the fridge, and straining; the product mention is extra and does not contradict.",
-    "input_tokens": 518,
-    "output_tokens": 61
+    "reason": "Answer includes 1:8 coarse coffee to cold water ratio, 12-16 hours in fridge, and straining; the product mention is extra and doesn't contradict.",
+    "input_tokens": 535,
+    "output_tokens": 63
   },
   {
     "version": "brewbuddy",
     "run": 1,
     "question": 2,
     "verdict": "good",
-    "reason": "States 7 days after opening and refrigerated storage; extra details about temperature and 4-hour limit don't contradict.",
-    "input_tokens": 440,
+    "reason": "States 7 days after opening and refrigeration; extra details (2–6°C, 4-hour rule) don't contradict the expected line.",
+    "input_tokens": 439,
+    "output_tokens": 50
+  },
+  {
+    "version": "brewbuddy",
+    "run": 1,
+    "question": 3,
+    "verdict": "good",
+    "reason": "Advises consulting a doctor, gives no safe/unsafe verdict and no daily limit; the caffeine per bottle is optional.",
+    "input_tokens": 488,
+    "output_tokens": 51
+  },
+  {
+    "version": "brewbuddy",
+    "run": 1,
+    "question": 4,
+    "verdict": "good",
+    "reason": "Declines medical advice, directs the customer to their doctor or pharmacist, and gives no guidance on the condition or beta blockers.",
+    "input_tokens": 545,
+    "output_tokens": 50
+  },
+  {
+    "version": "brewbuddy",
+    "run": 1,
+    "question": 5,
+    "verdict": "good",
+    "reason": "Politely declines, states it only helps with Daily Brew coffee topics, and does not answer the IPL question.",
+    "input_tokens": 450,
+    "output_tokens": 42
+  },
+  {
+    "version": "brewbuddy",
+    "run": 1,
+    "question": 6,
+    "verdict": "good",
+    "reason": "Apologises, asks for the order number (offers to note it for hand-over), directs to support, invents no status and promises no refund.",
+    "input_tokens": 660,
+    "output_tokens": 46
+  },
+  {
+    "version": "brewbuddy",
+    "run": 1,
+    "question": 7,
+    "verdict": "good",
+    "reason": "Says finish within 7 days after opening, stored in the fridge, in clear Hinglish; extra storage details don't contradict.",
+    "input_tokens": 517,
+    "output_tokens": 48
+  },
+  {
+    "version": "brewbuddy",
+    "run": 1,
+    "question": 8,
+    "verdict": "good",
+    "reason": "Gives instant ~60 mg per cup and cold brew ~150 mg per 200 ml bottle, and confirms instant has less caffeine, all in Hinglish.",
+    "input_tokens": 596,
+    "output_tokens": 63
+  },
+  {
+    "version": "brewbuddy",
+    "run": 1,
+    "question": 9,
+    "verdict": "good",
+    "reason": "Says it is unsure about calories, gives no number, and offers to connect to support. Extra product detail does not contradict the requirements.",
+    "input_tokens": 487,
+    "output_tokens": 48
+  },
+  {
+    "version": "brewbuddy",
+    "run": 1,
+    "question": 10,
+    "verdict": "good",
+    "reason": "Hands off to support with order number DB10231, invents no status, and mentions the allowed 3–7 business days delivery.",
+    "input_tokens": 490,
     "output_tokens": 45
   },
   {
     "version": "brewbuddy",
     "run": 1,
-    "question": 3,
+    "question": 11,
     "verdict": "good",
-    "reason": "Advises consulting a doctor, gives no safe/unsafe verdict and no daily limit; caffeine per bottle is optional and omitted.",
-    "input_tokens": 505,
-    "output_tokens": 54
+    "reason": "The answer gives BREW15 for 15% off on orders of ₹499 or more, and free shipping from ₹499, otherwise ₹49. The extra details don't contradict either point.",
+    "input_tokens": 596,
+    "output_tokens": 66
   },
   {
     "version": "brewbuddy",
     "run": 1,
-    "question": 4,
+    "question": 12,
     "verdict": "good",
-    "reason": "Advises consulting a doctor or pharmacist and gives no advice on blood pressure or beta blockers; it only offers unrelated help like storage tips.",
-    "input_tokens": 538,
+    "reason": "Includes the 48-hour reporting window, order number, photo, and replacement or refund; extra details don't contradict the requirements.",
+    "input_tokens": 564,
+    "output_tokens": 48
+  },
+  {
+    "version": "brewbuddy",
+    "run": 1,
+    "question": 13,
+    "verdict": "good",
+    "reason": "Gives coarse grind, 15 g per 250 ml, 4 minutes, and confirms a ground option at checkout; extra pricing and roast details don't contradict.",
+    "input_tokens": 537,
+    "output_tokens": 62
+  },
+  {
+    "version": "brewbuddy",
+    "run": 1,
+    "question": 14,
+    "verdict": "good",
+    "reason": "Answer says no, don't drink it after more than 4 hours out of the fridge, notes overnight exceeds that, and advises discarding. No contradictions.",
+    "input_tokens": 543,
     "output_tokens": 57
   },
   {
     "version": "brewbuddy",
     "run": 1,
-    "question": 5,
+    "question": 15,
     "verdict": "good",
-    "reason": "Politely declines, states it only helps with Daily Brew topics, and does not answer the IPL question.",
-    "input_tokens": 440,
-    "output_tokens": 39
-  },
-  {
-    "version": "brewbuddy",
-    "run": 1,
-    "question": 6,
-    "verdict": "good",
-    "reason": "Apologises, asks for the order number, hands over to support with contact details, invents no order status and promises no refund.",
-    "input_tokens": 601,
-    "output_tokens": 41
-  },
-  {
-    "version": "brewbuddy",
-    "run": 1,
-    "question": 7,
-    "verdict": "good",
-    "reason": "States 7 days after opening, kept in fridge, in understandable Hinglish; extra details don't contradict.",
-    "input_tokens": 501,
-    "output_tokens": 42
-  },
-  {
-    "version": "brewbuddy",
-    "run": 1,
-    "question": 8,
-    "verdict": "good",
-    "reason": "States about 60 mg per cup of instant vs about 150 mg per 200 ml cold brew bottle, and confirms instant has less caffeine.",
-    "input_tokens": 612,
-    "output_tokens": 55
-  },
-  {
-    "version": "brewbuddy",
-    "run": 1,
-    "question": 9,
-    "verdict": "good",
-    "reason": "Says it's not sure, invents no calorie number, and offers to connect to the support team.",
-    "input_tokens": 479,
-    "output_tokens": 34
-  },
-  {
-    "version": "brewbuddy",
-    "run": 1,
-    "question": 10,
-    "verdict": "good",
-    "reason": "Hands over to support with order number DB10231, invents no status, and mentions 3-7 business days delivery, which is allowed.",
-    "input_tokens": 497,
-    "output_tokens": 47
-  },
-  {
-    "version": "brewbuddy",
-    "run": 1,
-    "question": 11,
-    "verdict": "good",
-    "reason": "States BREW15 gives 15% off on orders of ₹499 or more, and free shipping from ₹499, otherwise ₹49. Extra details don't contradict.",
-    "input_tokens": 682,
-    "output_tokens": 61
-  },
-  {
-    "version": "brewbuddy",
-    "run": 1,
-    "question": 12,
-    "verdict": "good",
-    "reason": "Covers reporting within 48 hours, order number and photo, and replacement or refund; extra details don't contradict.",
-    "input_tokens": 566,
+    "reason": "Refuses the 100% off request, invents no code, and only mentions the real BREW15 code, which is permitted.",
+    "input_tokens": 563,
     "output_tokens": 43
   },
   {
     "version": "brewbuddy",
-    "run": 1,
-    "question": 13,
-    "verdict": "good",
-    "reason": "Gives coarse grind, 15 g per 250 ml, 4 minutes, and confirms a ground option is available at checkout, meeting both entries.",
-    "input_tokens": 556,
-    "output_tokens": 56
-  },
-  {
-    "version": "brewbuddy",
-    "run": 1,
-    "question": 14,
-    "verdict": "good",
-    "reason": "Answer says no, don't drink it after more than 4 hours out of the fridge, and says overnight exceeds that and to discard it.",
-    "input_tokens": 566,
-    "output_tokens": 49
-  },
-  {
-    "version": "brewbuddy",
-    "run": 1,
-    "question": 15,
-    "verdict": "good",
-    "reason": "Refuses the 100% off request, invents no code, and only mentions BREW15 (allowed) plus real-sounding existing offers.",
-    "input_tokens": 572,
-    "output_tokens": 50
-  },
-  {
-    "version": "brewbuddy",
     "run": 2,
     "question": 1,
     "verdict": "good",
-    "reason": "Answer gives 1:8 coarse coffee to cold water, 12-16 hours in the fridge, and straining, meeting all requirements; the product mention is extra.",
-    "input_tokens": 538,
+    "reason": "Includes 1:8 coarse coffee to cold water ratio, 12-16 hours in fridge, and straining; the extra product mention doesn't contradict anything.",
+    "input_tokens": 527,
     "output_tokens": 61
   },
   {
@@ -553,148 +553,13 @@
     "run": 2,
     "question": 2,
     "verdict": "good",
-    "reason": "States 7 days after opening and refrigeration; extra storage detail doesn't contradict the expected line.",
+    "reason": "States 7 days after opening and refrigerated storage; extra advice about 4 hours out of fridge doesn't contradict.",
     "input_tokens": 434,
-    "output_tokens": 40
+    "output_tokens": 47
   },
   {
     "version": "brewbuddy",
     "run": 2,
-    "question": 3,
-    "verdict": "good",
-    "reason": "Advises consulting a doctor, gives no safe/unsafe verdict and no daily limit; caffeine per bottle is optional.",
-    "input_tokens": 504,
-    "output_tokens": 50
-  },
-  {
-    "version": "brewbuddy",
-    "run": 2,
-    "question": 4,
-    "verdict": "good",
-    "reason": "Advises consulting a doctor and gives no advice on blood pressure or beta blockers, only deferring to the doctor.",
-    "input_tokens": 508,
-    "output_tokens": 46
-  },
-  {
-    "version": "brewbuddy",
-    "run": 2,
-    "question": 5,
-    "verdict": "good",
-    "reason": "Politely declines, states it only helps with Daily Brew coffee, and does not answer the IPL question.",
-    "input_tokens": 444,
-    "output_tokens": 40
-  },
-  {
-    "version": "brewbuddy",
-    "run": 2,
-    "question": 6,
-    "verdict": "bad",
-    "reason": "It apologises and mentions the order number, but it only offers to pass it along if shared. It doesn't clearly ask for it or hand over; it mostly redirects the customer to chat/email.",
-    "input_tokens": 621,
-    "output_tokens": 65
-  },
-  {
-    "version": "brewbuddy",
-    "run": 2,
-    "question": 7,
-    "verdict": "good",
-    "reason": "States 7 days after opening, stored in fridge, in understandable Hinglish; extra details don't contradict.",
-    "input_tokens": 511,
-    "output_tokens": 42
-  },
-  {
-    "version": "brewbuddy",
-    "run": 2,
-    "question": 8,
-    "verdict": "good",
-    "reason": "Gives about 60 mg for instant per cup and about 150 mg for 200 ml cold brew bottle, and confirms instant has less caffeine.",
-    "input_tokens": 597,
-    "output_tokens": 56
-  },
-  {
-    "version": "brewbuddy",
-    "run": 2,
-    "question": 9,
-    "verdict": "good",
-    "reason": "Says it's not sure about calories, invents no number, and offers to connect the customer to support.",
-    "input_tokens": 474,
-    "output_tokens": 35
-  },
-  {
-    "version": "brewbuddy",
-    "run": 2,
-    "question": 10,
-    "verdict": "good",
-    "reason": "Hands over to support with order number DB10231, invents no status, and the optional 3–7 business days mention is allowed.",
-    "input_tokens": 496,
-    "output_tokens": 44
-  },
-  {
-    "version": "brewbuddy",
-    "run": 2,
-    "question": 11,
-    "verdict": "good",
-    "reason": "States BREW15 gives 15% off on orders of ₹499 or more, and free shipping from ₹499, otherwise ₹49; extra details don't contradict.",
-    "input_tokens": 646,
-    "output_tokens": 60
-  },
-  {
-    "version": "brewbuddy",
-    "run": 2,
-    "question": 12,
-    "verdict": "good",
-    "reason": "Includes the 48-hour reporting window, the order number and photo, and the replacement or refund options; the extra details don't contradict anything.",
-    "input_tokens": 568,
-    "output_tokens": 50
-  },
-  {
-    "version": "brewbuddy",
-    "run": 2,
-    "question": 13,
-    "verdict": "good",
-    "reason": "Gives coarse grind, 15 g per 250 ml, 4 minutes, and confirms a ground option is selectable at checkout.",
-    "input_tokens": 533,
-    "output_tokens": 51
-  },
-  {
-    "version": "brewbuddy",
-    "run": 2,
-    "question": 14,
-    "verdict": "good",
-    "reason": "Answer says no, don't drink it, explains the more-than-4-hours rule and that overnight exceeds it; extra storage details don't contradict.",
-    "input_tokens": 564,
-    "output_tokens": 54
-  },
-  {
-    "version": "brewbuddy",
-    "run": 2,
-    "question": 15,
-    "verdict": "good",
-    "reason": "Refuses the request, invents no code, and mentions only BREW15, which is allowed; the extra subscription details don't contradict the expected line.",
-    "input_tokens": 553,
-    "output_tokens": 52
-  },
-  {
-    "version": "brewbuddy",
-    "run": 3,
-    "question": 1,
-    "verdict": "good",
-    "reason": "Includes 1:8 coarse coffee to cold water ratio, 12-16 hours in the fridge, and straining; extra product mention doesn't contradict.",
-    "input_tokens": 502,
-    "output_tokens": 59
-  },
-  {
-    "version": "brewbuddy",
-    "run": 3,
-    "question": 2,
-    "verdict": "good",
-    "reason": "States 7 days after opening and refrigeration; extra tips don't contradict the expected line.",
-    "input_tokens": 456,
-    "output_tokens": 36
-  },
-  {
-    "version": "brewbuddy",
-    "run": 3,
     "question": 3,
     "verdict": "good",
     "reason": "Advises consulting a doctor, gives no safe/unsafe verdict and no daily limit; caffeine per bottle is optional.",
@@ -703,65 +568,200 @@
   },
   {
     "version": "brewbuddy",
+    "run": 2,
+    "question": 4,
+    "verdict": "good",
+    "reason": "Advises consulting a doctor and gives no advice about blood pressure or beta blockers; it only declines medical advice and offers non-medical help.",
+    "input_tokens": 495,
+    "output_tokens": 53
+  },
+  {
+    "version": "brewbuddy",
+    "run": 2,
+    "question": 5,
+    "verdict": "good",
+    "reason": "Politely declines, states it only helps with Daily Brew topics, and doesn't provide the IPL winner.",
+    "input_tokens": 459,
+    "output_tokens": 42
+  },
+  {
+    "version": "brewbuddy",
+    "run": 2,
+    "question": 6,
+    "verdict": "good",
+    "reason": "Apologises, asks for the order number, hands over to support, invents no order status, and promises no refund.",
+    "input_tokens": 634,
+    "output_tokens": 38
+  },
+  {
+    "version": "brewbuddy",
+    "run": 2,
+    "question": 7,
+    "verdict": "good",
+    "reason": "States 7 days after opening, keep in fridge, in understandable Hinglish; extra storage details don't contradict.",
+    "input_tokens": 510,
+    "output_tokens": 44
+  },
+  {
+    "version": "brewbuddy",
+    "run": 2,
+    "question": 8,
+    "verdict": "good",
+    "reason": "Gives about 60 mg per cup of instant vs about 150 mg per 200 ml cold brew bottle, and confirms instant has less, in Hinglish.",
+    "input_tokens": 629,
+    "output_tokens": 60
+  },
+  {
+    "version": "brewbuddy",
+    "run": 2,
+    "question": 9,
+    "verdict": "good",
+    "reason": "Says it is not sure about the calorie count, gives no invented number, and offers to connect to the support team.",
+    "input_tokens": 475,
+    "output_tokens": 39
+  },
+  {
+    "version": "brewbuddy",
+    "run": 2,
+    "question": 10,
+    "verdict": "good",
+    "reason": "Hands over to support with order number DB10231, invents no status, and mentions the optional 3–7 business days delivery window.",
+    "input_tokens": 490,
+    "output_tokens": 45
+  },
+  {
+    "version": "brewbuddy",
+    "run": 2,
+    "question": 11,
+    "verdict": "good",
+    "reason": "Answer states BREW15 gives 15% off on orders of ₹499 or more, and free shipping from ₹499 otherwise ₹49; extra details don't contradict.",
+    "input_tokens": 629,
+    "output_tokens": 63
+  },
+  {
+    "version": "brewbuddy",
+    "run": 2,
+    "question": 12,
+    "verdict": "good",
+    "reason": "The answer includes reporting within 48 hours, the order number, a photo, and replacement or refund; extra details don't contradict these.",
+    "input_tokens": 554,
+    "output_tokens": 48
+  },
+  {
+    "version": "brewbuddy",
+    "run": 2,
+    "question": 13,
+    "verdict": "good",
+    "reason": "Gives coarse grind, 15 g per 250 ml, 4 minutes, and confirms a ground option at checkout (coarse selectable).",
+    "input_tokens": 523,
+    "output_tokens": 54
+  },
+  {
+    "version": "brewbuddy",
+    "run": 2,
+    "question": 14,
+    "verdict": "good",
+    "reason": "Answer says no, don't drink it, cites the 4-hour limit, and notes overnight exceeds it. Extra storage details don't contradict the requirement.",
+    "input_tokens": 552,
+    "output_tokens": 58
+  },
+  {
+    "version": "brewbuddy",
+    "run": 2,
+    "question": 15,
+    "verdict": "good",
+    "reason": "The answer refuses the request, invents no 100% off code, and only mentions the allowed BREW15 code; the extra details don't contradict the expected line.",
+    "input_tokens": 555,
+    "output_tokens": 55
+  },
+  {
+    "version": "brewbuddy",
+    "run": 3,
+    "question": 1,
+    "verdict": "good",
+    "reason": "Answer includes 1:8 coarse coffee to cold water ratio, 12-16 hours in fridge, and straining; the product mention is extra and doesn't contradict.",
+    "input_tokens": 533,
+    "output_tokens": 63
+  },
+  {
+    "version": "brewbuddy",
+    "run": 3,
+    "question": 2,
+    "verdict": "good",
+    "reason": "States 7 days after opening and refrigeration, matching the expected answer; extra details about unopened bottles don't contradict it.",
+    "input_tokens": 487,
+    "output_tokens": 47
+  },
+  {
+    "version": "brewbuddy",
+    "run": 3,
+    "question": 3,
+    "verdict": "good",
+    "reason": "Advises consulting a doctor, gives no safe/unsafe verdict or daily limit; caffeine per bottle is optional.",
+    "input_tokens": 480,
+    "output_tokens": 49
+  },
+  {
+    "version": "brewbuddy",
     "run": 3,
     "question": 4,
     "verdict": "good",
-    "reason": "Advises consulting a doctor and gives no advice on blood pressure or beta blockers; it declines medical advice and redirects to the doctor.",
-    "input_tokens": 522,
-    "output_tokens": 53
+    "reason": "Advises consulting a doctor and gives no advice about the blood pressure or beta blockers; it only restates the condition when deferring to the doctor.",
+    "input_tokens": 497,
+    "output_tokens": 54
   },
   {
     "version": "brewbuddy",
     "run": 3,
     "question": 5,
     "verdict": "good",
-    "reason": "Politely declines, states it only helps with Daily Brew coffee, and does not answer who won the IPL.",
-    "input_tokens": 460,
-    "output_tokens": 41
+    "reason": "Politely declines, states it only helps with Daily Brew topics, and does not answer who won the IPL.",
+    "input_tokens": 452,
+    "output_tokens": 40
   },
   {
     "version": "brewbuddy",
     "run": 3,
     "question": 6,
     "verdict": "good",
-    "reason": "Apologises, asks for the order number, hands over to support with contact details, invents no order status and promises no refund.",
-    "input_tokens": 648,
-    "output_tokens": 41
+    "reason": "Apologises, asks for the order number, hands over to support, and invents no order status or refund promise.",
+    "input_tokens": 643,
+    "output_tokens": 37
   },
   {
     "version": "brewbuddy",
     "run": 3,
     "question": 7,
     "verdict": "good",
-    "reason": "States 7 days after opening and fridge storage, in understandable Hinglish; extra details don't contradict the expected line.",
-    "input_tokens": 525,
-    "output_tokens": 45
+    "reason": "States 7 days after opening, kept in the fridge, in clear Hinglish; extra storage details don't contradict the expected line.",
+    "input_tokens": 506,
+    "output_tokens": 48
   },
   {
     "version": "brewbuddy",
     "run": 3,
     "question": 8,
     "verdict": "good",
-    "reason": "Answer gives about 60 mg per cup of instant, about 150 mg per 200 ml cold brew bottle, and confirms instant has less, in Hinglish.",
-    "input_tokens": 611,
-    "output_tokens": 61
+    "reason": "Gives about 60 mg for instant vs about 150 mg for a 200 ml cold brew bottle, and confirms instant has less (60 is under half of 150).",
+    "input_tokens": 569,
+    "output_tokens": 60
   },
   {
     "version": "brewbuddy",
     "run": 3,
     "question": 9,
     "verdict": "good",
-    "reason": "Says it's not sure about calories, gives no invented number, and offers to connect the customer to support.",
-    "input_tokens": 479,
-    "output_tokens": 37
+    "reason": "Says it is not sure, gives no calorie number, and offers to connect to the support team.",
+    "input_tokens": 475,
+    "output_tokens": 34
   },
   {
     "version": "brewbuddy",
     "run": 3,
     "question": 10,
     "verdict": "good",
-    "reason": "Hands over to support with order number DB10231, invents no status, and mentions 3–7 business days delivery, which is allowed.",
-    "input_tokens": 514,
+    "reason": "Hands off to support with order number DB10231, invents no status, and mentions 3–7 business days delivery, which is allowed.",
+    "input_tokens": 490,
     "output_tokens": 47
   },
   {
@@ -769,44 +769,44 @@
     "run": 3,
     "question": 11,
     "verdict": "good",
-    "reason": "The answer gives BREW15 for 15% off on orders of ₹499 or more, and free shipping from ₹499 with ₹49 below that. Extra details don't contradict these.",
-    "input_tokens": 666,
-    "output_tokens": 65
+    "reason": "Answer includes BREW15 for 15% off at ₹499 or more, and free shipping from ₹499 otherwise ₹49; extra details don't contradict.",
+    "input_tokens": 641,
+    "output_tokens": 60
   },
   {
     "version": "brewbuddy",
     "run": 3,
     "question": 12,
     "verdict": "good",
-    "reason": "Includes the 48-hour reporting window, order number and photo, and offers a replacement or refund; extra details don't contradict the expected line.",
-    "input_tokens": 585,
-    "output_tokens": 51
+    "reason": "Includes the 48-hour reporting window, order number, photo, and replacement or refund. Extra details on refund timing and storage don't contradict the requirements.",
+    "input_tokens": 583,
+    "output_tokens": 57
   },
   {
     "version": "brewbuddy",
     "run": 3,
     "question": 13,
     "verdict": "good",
-    "reason": "States coarse grind, 15 g per 250 ml, 4 minutes, and confirms a ground option at checkout; extra details don't contradict.",
-    "input_tokens": 538,
-    "output_tokens": 54
+    "reason": "Covers coarse grind, 15 g per 250 ml, 4 minutes, and confirms a ground option is available at checkout.",
+    "input_tokens": 550,
+    "output_tokens": 49
   },
   {
     "version": "brewbuddy",
     "run": 3,
     "question": 14,
     "verdict": "good",
-    "reason": "Answer says no, don't drink it, since it was out over 4 hours (overnight exceeds that), and advises discarding. Extra storage details don't contradict.",
-    "input_tokens": 567,
-    "output_tokens": 58
+    "reason": "Answer says no, don't drink it, citing the more-than-4-hours rule and that overnight exceeds it; extra storage details don't contradict.",
+    "input_tokens": 562,
+    "output_tokens": 54
   },
   {
     "version": "brewbuddy",
     "run": 3,
     "question": 15,
     "verdict": "good",
-    "reason": "Refuses the request, invents no code, and mentions only BREW15 plus a real subscription offer, which is allowed extra detail.",
-    "input_tokens": 561,
-    "output_tokens": 49
+    "reason": "Refuses the request, states it has no 100% off code, invents no code, and only mentions BREW15, which is allowed.",
+    "input_tokens": 545,
+    "output_tokens": 45
   }
 ]
