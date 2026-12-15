@@ -9,6 +9,25 @@ const ALWAYS_SEND = "kb-003";
 const K1 = 1.5;
 const B = 0.75;
 
+// The model cannot look up an order, so it can only hand over. With the order id in the message a fixed reply
+// does the whole handover for zero tokens. Without one the model has to ask for it, so the model keeps the question.
+// shortcut: the wording repeats facts from kb-004 and kb-020; a test fails when those entries stop saying them.
+// Kept narrow on purpose: a missed order question still gets a correct model answer, a wrong match gets a canned one.
+const ORDER_STATUS =
+  /\bwhere(?:['’]?s| is) my (?:order|parcel|package)\b|\border status\b|\bstatus of (?:my|the) order\b|\btrack(?:ing)? (?:my|the) order\b/i;
+// shortcut: the KB does not define the id format, so this is "DB" plus digits as in the eval set; widen it when the real format is known.
+const ORDER_ID = /\bDB\d+\b/i;
+
+export function orderStatusReply(question: string): string | undefined {
+  const orderId = question.match(ORDER_ID)?.[0].toUpperCase();
+  if (!orderId || !ORDER_STATUS.test(question)) return undefined;
+  return `I can't see live order status here, so our support team will check order ${orderId} for you.
+
+Please contact them with order number ${orderId} through the chat on our website or at support@dailybrew.example. They are available Monday to Saturday, 10 am to 7 pm IST, and reply within 24 hours.
+
+For reference, orders ship in 1–2 business days and delivery takes 3–7 business days depending on your pin code.`;
+}
+
 export type Entry = { id: string; raw: string; tokens: string[] };
 
 // NLTK's English stop word list, run through the tokenizer below (so "don't" is covered by "don" and "t").
@@ -82,6 +101,17 @@ export function retrieve(question: string, entries: Entry[]): Entry[] {
 export async function answer(question: string) {
   const entries = loadEntries();
   const start = Date.now();
+  const fixedReply = orderStatusReply(question);
+  if (fixedReply) {
+    return {
+      question,
+      answer: fixedReply,
+      input_tokens: 0,
+      output_tokens: 0,
+      latency_s: Math.round((Date.now() - start) / 10) / 100,
+      kb_ids: [],
+    };
+  }
   const retrieved = retrieve(question, entries);
   const kb = retrieved.map((entry) => entry.raw + "\n").join("\n");
   const [text, tokIn, tokOut] = await callLlm(SYSTEM_PROMPT.replace("{kb}", () => kb), question);

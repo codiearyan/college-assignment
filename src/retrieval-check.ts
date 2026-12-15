@@ -1,6 +1,6 @@
 // Offline check, no API calls: which KB entries does retrieval pick for each eval question?
 import { readFileSync } from "node:fs";
-import { TOP_K, loadEntries, retrieve } from "./brewbuddy.ts";
+import { TOP_K, loadEntries, orderStatusReply, retrieve } from "./brewbuddy.ts";
 
 // The entries a correct answer needs, in eval/questions.txt order. Empty = nothing in the KB answers it.
 const EXPECTED: string[][] = [
@@ -41,7 +41,7 @@ questions.forEach((question, index) => {
     verdict = hit ? "HIT " : "MISS";
   }
   console.log(
-    `${String(index + 1).padStart(2)} ${verdict} got [${retrieved.join(", ")}] want [${expected.join(", ")}]  ${question.slice(0, 60)}`,
+    `${String(index + 1).padStart(2)} ${verdict} got [${retrieved.join(", ")}] want [${expected.join(", ")}]  ${question.slice(0, 60)}${orderStatusReply(question) ? "  [fixed reply, no LLM call]" : ""}`,
   );
 });
 console.log(`\n${hits} of ${withExpected} questions with an expected entry got all of them (top ${TOP_K} plus kb-003).`);

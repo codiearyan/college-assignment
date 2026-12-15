@@ -1,6 +1,56 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { loadEntries, rank, retrieve, tokenize } from "./brewbuddy.ts";
+import { loadKb } from "./baseline.ts";
+import { answer, loadEntries, orderStatusReply, rank, retrieve, tokenize } from "./brewbuddy.ts";
+
+test("orderStatusReply gives a fixed reply naming the order id when an order status question includes one", () => {
+  for (const question of [
+    "Where is my order DB10231?",
+    "what is the order status for db10231",
+    "Can you track my order DB10231?",
+  ]) {
+    assert.ok(orderStatusReply(question)?.includes("DB10231"), question);
+  }
+});
+
+test("orderStatusReply leaves the question to the model without an order id or when it is not about order status", () => {
+  for (const question of [
+    "Where is my order?",
+    "I ordered 10 days ago and nothing has arrived. Where is my order???",
+    "Can I cancel order DB10231?",
+    "How long does delivery usually take?",
+    "Can I change the delivery address on my order?",
+    "My order arrived leaking. What do I do?",
+    "Do you have any discount codes, and is delivery free?",
+  ]) {
+    assert.equal(orderStatusReply(question), undefined, question);
+  }
+});
+
+test("answer gives the fixed reply to an order status question with an order id, without calling the model", async (t) => {
+  const fetchMock = t.mock.method(globalThis, "fetch", async () => Response.json({}));
+  const result = await answer("Where is my order DB10231?");
+  assert.equal(fetchMock.mock.callCount(), 0);
+  assert.equal(result.answer, orderStatusReply("Where is my order DB10231?"));
+  assert.equal(result.input_tokens, 0);
+  assert.equal(result.output_tokens, 0);
+  assert.deepEqual(result.kb_ids, []);
+});
+
+test("every fact in the fixed order status reply is still in the KB", () => {
+  const kb = loadKb();
+  const reply = orderStatusReply("Where is my order DB10231?") ?? "";
+  for (const fact of [
+    "1–2 business days",
+    "3–7 business days",
+    "Monday to Saturday, 10 am to 7 pm IST",
+    "support@dailybrew.example",
+    "24 hours",
+  ]) {
+    assert.ok(reply.includes(fact), `reply is missing: ${fact}`);
+    assert.ok(kb.includes(fact), `KB no longer says: ${fact}`);
+  }
+});
 
 const entry = (id: string, text: string) => ({ id, raw: text, tokens: tokenize(text) });
 
