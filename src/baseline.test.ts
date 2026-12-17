@@ -8,7 +8,7 @@ test("loadKb returns all 20 entries in id order", () => {
   assert.deepEqual(ids, [...ids].sort());
   assert.equal(ids[0], "kb-001");
 });
-
+//this text could be optimized
 test("callLlm sends system + user and returns [text, inputTokens, outputTokens]", async (t) => {
   const fetchMock = t.mock.method(globalThis, "fetch", async () =>
     Response.json({
@@ -29,7 +29,11 @@ test("callLlm sends system + user and returns [text, inputTokens, outputTokens]"
 
 test("callLlm records a refusal as an empty answer with its real token counts", async (t) => {
   t.mock.method(globalThis, "fetch", async () =>
-    Response.json({ content: [], stop_reason: "refusal", usage: { input_tokens: 1200, output_tokens: 0 } }),
+    Response.json({
+      content: [],
+      stop_reason: "refusal",
+      usage: { input_tokens: 1200, output_tokens: 0 },
+    }),
   );
   const warn = t.mock.method(console, "warn", () => {});
   assert.deepEqual(await callLlm("sys", "q"), ["", 1200, 0]);
@@ -37,6 +41,10 @@ test("callLlm records a refusal as an empty answer with its real token counts", 
 });
 
 test("callLlm throws on a non-200 response instead of returning a fake answer", async (t) => {
-  t.mock.method(globalThis, "fetch", async () => new Response("rate limited", { status: 429 }));
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async () => new Response("rate limited", { status: 429 }),
+  );
   await assert.rejects(callLlm("sys", "q"), /Anthropic 429/);
 });
