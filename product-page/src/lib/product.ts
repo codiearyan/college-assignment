@@ -42,7 +42,6 @@ export function parseProduct(json: unknown, file: string): Product {
   const image = record(source.image, `${file} image`);
   const currency = text(source, "currency", file);
   if (!/^[A-Z]{3}$/.test(currency)) throw new Error(`${file}: "currency" must be a 3-letter code like INR`);
-  if (source.allergenNote !== null) text(source, "allergenNote", file);
 
   const product: Product = {
     slug: text(source, "slug", file),
