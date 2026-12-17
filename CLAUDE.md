@@ -38,7 +38,7 @@ README.md, AI_NOTES.md, .env.example
 ## Conventions
 
 TypeScript / Node
-- Node 24, ESM, run .ts files directly with `node` (no build step, no ts-node/tsx).
+- Node 24.2+, ESM, run .ts files directly with `node` (no build step, no ts-node/tsx).
 - `strict: true`. No `any`, no `as` casts to silence errors, no `@ts-ignore`.
 - Type the shape of every JSON file once and validate it where it is loaded.
 - Named exports, small pure functions, async/await. Anything time-dependent takes `now` as a parameter.
