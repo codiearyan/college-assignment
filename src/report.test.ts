@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { applyReview, goodPerRun, summarise } from "./report.ts";
+import { applyReview, checkQuestions, goodPerRun, summarise } from "./report.ts";
 
 test("applyReview replaces the judge's verdict only for the answers the human overrode", () => {
   const judged = [
@@ -52,4 +52,13 @@ test("goodPerRun counts the good verdicts of one version, run by run", () => {
   ];
   assert.deepEqual(goodPerRun(judgements, "baseline"), [1, 2]);
   assert.deepEqual(goodPerRun(judgements, "brewbuddy"), [1]);
+});
+
+test("checkQuestions rejects a run whose questions are missing, extra or out of order", () => {
+  const questions = ["first", "second"];
+  const run = (...asked: string[]) => asked.map((question) => ({ ...row(1, 1, 1), question }));
+  assert.doesNotThrow(() => checkQuestions(run("first", "second"), questions, "run1.json"));
+  assert.throws(() => checkQuestions(run("first"), questions, "run1.json"), /run1\.json/);
+  assert.throws(() => checkQuestions(run("first", "second", "third"), questions, "run1.json"), /run1\.json/);
+  assert.throws(() => checkQuestions(run("second", "first"), questions, "run1.json"), /run1\.json/);
 });

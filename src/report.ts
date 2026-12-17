@@ -61,12 +61,23 @@ function isJudgement(value: unknown): value is Judgement {
   );
 }
 
+export function checkQuestions(rows: Row[], questions: string[], path: string): void {
+  if (rows.length !== questions.length || rows.some((row, index) => row.question !== questions[index])) {
+    throw new Error(`${path} does not match eval/questions.txt, question by question`);
+  }
+}
+
 export function loadRuns(version: string): { run: number; rows: Row[] }[] {
+  const questions = readFileSync("eval/questions.txt", "utf-8")
+    .split("\n")
+    .map((q) => q.trim())
+    .filter(Boolean);
   return globSync(`results_${version}_run*.json`)
     .sort()
     .map((path) => {
       const rows: unknown = JSON.parse(readFileSync(path, "utf-8"));
       if (!Array.isArray(rows) || !rows.every(isRow)) throw new Error(`${path} is not a results file`);
+      checkQuestions(rows, questions, path);
       return { run: Number(path.match(/run(\d+)/)?.[1]), rows };
     });
 }
